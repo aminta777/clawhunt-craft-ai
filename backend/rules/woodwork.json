@@ -1,0 +1,122 @@
+{
+ "craft": "woodwork",
+ "craft_name": "古典硬木家具 / 传统雕刻",
+ "note": "工艺规则由非程序员维护：每条规则是一条 JSON 记录，id/严重程度/阈值可改，引擎无需改代码。severity=hard 的规则不通过即判定不可制造；soft 只要求修改后复核。",
+ "rules": [
+  {
+   "check": {
+    "factor": 0.3333,
+    "field": "tenon_width_mm",
+    "kind": "ratio_le",
+    "ratio_of": "thickness_mm"
+   },
+   "description": "榫头宽度不得超过构件厚度的 1/3，否则榫眼两侧木料过薄、易劈裂。",
+   "fix": "把榫头收窄到构件厚的 1/3 以内，或加厚构件、改双榫",
+   "id": "W-JOIN-01",
+   "name": "榫头宽度占比上限",
+   "reason": "榫头宽 {actual}mm 超过构件厚 {ref}mm 的 1/3（上限 {limit}mm），榫眼两侧易劈裂",
+   "severity": "hard",
+   "technique": "joinery",
+   "technique_name": "榫卯"
+  },
+  {
+   "check": {
+    "factor": 1.5,
+    "field": "mortise_depth_mm",
+    "kind": "ratio_ge",
+    "ratio_of": "tenon_thickness_mm"
+   },
+   "description": "榫槽深度不得小于榫头厚度的 1.5 倍，否则结合面不足、结构松动。",
+   "fix": "把榫槽加深到榫头厚的 1.5 倍以上，或加厚榫头",
+   "id": "W-JOIN-02",
+   "name": "榫槽深度下限",
+   "reason": "榫槽深 {actual}mm 小于榫头厚 {ref}mm 的 1.5 倍（下限 {limit}mm），结合面不足",
+   "severity": "hard",
+   "technique": "joinery",
+   "technique_name": "榫卯"
+  },
+  {
+   "check": {
+    "field": "joint_gap_mm",
+    "kind": "between",
+    "max": 0.15,
+    "min": 0.05,
+    "unit": "mm"
+   },
+   "description": "榫卯配合间隙应在 0.05–0.15mm 之间，过紧难装配，过松易晃动。",
+   "fix": "把配合间隙调整到 0.05–0.15mm",
+   "id": "W-JOIN-03",
+   "name": "榫卯配合间隙",
+   "reason": "榫卯间隙 {actual}mm 不在 0.05–0.15mm 适用范围",
+   "severity": "soft",
+   "technique": "joinery",
+   "technique_name": "榫卯"
+  },
+  {
+   "check": {
+    "factor": 0.6,
+    "field": "carving_depth_mm",
+    "kind": "ratio_le",
+    "ratio_of": "thickness_mm"
+   },
+   "description": "浮雕深度不得超过板厚的 60%，否则板面强度不足、易开裂变形。",
+   "fix": "把浮雕深度降到板厚的 60% 以内，或加厚板材",
+   "id": "W-CARVE-01",
+   "name": "浮雕深度占比上限",
+   "reason": "浮雕深 {actual}mm 超过板厚 {ref}mm 的 60%（上限 {limit}mm），板面易开裂",
+   "severity": "hard",
+   "technique": "carving",
+   "technique_name": "雕刻"
+  },
+  {
+   "check": {
+    "base": "thickness_mm",
+    "field": "carving_depth_mm",
+    "kind": "remaining_ge",
+    "unit": "mm",
+    "value": 5.0
+   },
+   "description": "雕刻后剩余料厚不得小于 5mm，否则背面易透雕、强度不足。",
+   "fix": "把雕深收浅或加厚板材，保证余料 ≥ 5mm",
+   "id": "W-CARVE-02",
+   "name": "雕刻余料厚度下限",
+   "reason": "雕刻后余料 {actual}mm 小于下限 5.0mm（板厚 {ref}mm 减去雕深），背面易透",
+   "severity": "hard",
+   "technique": "carving",
+   "technique_name": "雕刻"
+  },
+  {
+   "check": {
+    "field": "moisture_pct",
+    "kind": "le",
+    "unit": "%",
+    "value": 12.0
+   },
+   "description": "上漆前木料含水率不得超过 12%，否则漆膜起泡、开裂、附着力差。",
+   "fix": "先烘干至含水率 ≤ 12% 再上漆",
+   "id": "W-FIN-01",
+   "name": "上漆含水率上限",
+   "reason": "木料含水率 {actual}% 超过上限 12%，漆膜易起泡开裂",
+   "severity": "hard",
+   "technique": "finishing",
+   "technique_name": "表面处理"
+  },
+  {
+   "check": {
+    "field": "sandpaper_grit",
+    "kind": "ge",
+    "unit": "目",
+    "value": 320
+   },
+   "description": "上漆前打磨目数不得低于 320 目，否则漆面显砂痕、不光滑。",
+   "fix": "打磨到 320 目以上再上漆",
+   "id": "W-FIN-02",
+   "name": "打磨目数下限",
+   "reason": "打磨目数 {actual} 目低于下限 320 目，漆面易显砂痕",
+   "severity": "soft",
+   "technique": "finishing",
+   "technique_name": "表面处理"
+  }
+ ],
+ "version": "1.0.0"
+}

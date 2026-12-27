@@ -1,0 +1,130 @@
+{
+ "craft": "jewelry",
+ "craft_name": "黄金珠宝",
+ "note": "工艺规则由非程序员维护：每条规则是一条 JSON 记录，id/严重程度/阈值可改，引擎无需改代码。severity=hard 的规则不通过即判定不可制造；soft 只要求修改后复核。",
+ "rules": [
+  {
+   "check": {
+    "field": "stone_diameter_mm",
+    "kind": "le",
+    "unit": "mm",
+    "value": 8.0
+   },
+   "description": "四爪镶嵌单颗主石直径不得超过 8mm，否则爪力不足，佩戴中易脱落。",
+   "fix": "改密镶/包镶工艺，或把主石缩小到 8.0mm 以内",
+   "id": "J-SET-01",
+   "name": "爪镶单石直径上限",
+   "reason": "主石直径 {actual}mm 超过爪镶上限 8.0mm，爪力不足易脱落",
+   "severity": "hard",
+   "technique": "setting",
+   "technique_name": "镶嵌",
+   "requires": {
+    "setting_style": "claw"
+   }
+  },
+  {
+   "check": {
+    "field": "prong_width_mm",
+    "kind": "ge",
+    "unit": "mm",
+    "value": 0.8
+   },
+   "description": "镶爪宽度不得小于 0.8mm，否则爪体强度不足，抛光后易断裂。",
+   "fix": "把爪宽加大到 0.8mm 以上，或改用包镶",
+   "id": "J-SET-02",
+   "name": "爪宽下限",
+   "reason": "爪宽 {actual}mm 小于下限 0.8mm，爪体强度不足易断裂",
+   "severity": "hard",
+   "technique": "setting",
+   "technique_name": "镶嵌",
+   "requires": {
+    "setting_style": "claw"
+   }
+  },
+  {
+   "check": {
+    "field": "stone_diameter_mm",
+    "kind": "between",
+    "max": 2.5,
+    "min": 1.0,
+    "unit": "mm"
+   },
+   "description": "密镶辅石直径应在 1.0–2.5mm 之间，过小难固定，过大显粗糙。",
+   "fix": "把辅石直径调整到 1.0–2.5mm，或改爪镶",
+   "id": "J-SET-03",
+   "name": "密镶石径适用范围",
+   "reason": "密镶石径 {actual}mm 不在 1.0–2.5mm 适用范围",
+   "severity": "soft",
+   "technique": "setting",
+   "technique_name": "镶嵌",
+   "requires": {
+    "setting_style": "pave"
+   }
+  },
+  {
+   "check": {
+    "field": "wall_thickness_mm",
+    "kind": "ge",
+    "unit": "mm",
+    "value": 0.8
+   },
+   "description": "贵金属铸造壁厚不得小于 0.8mm，否则浇铸不满模、易出现冷隔与砂眼。",
+   "fix": "把壁厚加大到 0.8mm 以上，或改机加工/冲压成型",
+   "id": "J-CAST-01",
+   "name": "铸造壁厚下限",
+   "reason": "铸造壁厚 {actual}mm 小于下限 0.8mm，浇铸不满模、易冷隔砂眼",
+   "severity": "hard",
+   "technique": "casting",
+   "technique_name": "铸造"
+  },
+  {
+   "check": {
+    "field": "min_feature_mm",
+    "kind": "ge",
+    "unit": "mm",
+    "value": 0.5
+   },
+   "description": "铸造件最小特征（纹路、孔、凸起）不得小于 0.5mm，否则模具无法成型。",
+   "fix": "把最小特征放大到 0.5mm 以上，或改后道手工雕刻",
+   "id": "J-CAST-02",
+   "name": "铸造最小特征尺寸",
+   "reason": "最小特征 {actual}mm 小于 0.5mm，模具无法成型",
+   "severity": "hard",
+   "technique": "casting",
+   "technique_name": "铸造"
+  },
+  {
+   "check": {
+    "factor": 0.4,
+    "field": "engraving_depth_mm",
+    "kind": "ratio_le",
+    "ratio_of": "wall_thickness_mm"
+   },
+   "description": "錾刻深度不得超过器壁厚度的 40%，否则易錾穿或背面起包。",
+   "fix": "把錾刻深度降到壁厚的 40% 以内，或加厚器壁",
+   "id": "J-ENG-01",
+   "name": "錾刻深度占比上限",
+   "reason": "錾刻深度 {actual}mm 超过壁厚 {ref}mm 的 40%（上限 {limit}mm），易錾穿",
+   "severity": "hard",
+   "technique": "engraving",
+   "technique_name": "錾刻"
+  },
+  {
+   "check": {
+    "field": "line_width_mm",
+    "kind": "ge",
+    "unit": "mm",
+    "value": 0.3
+   },
+   "description": "錾刻线宽不得小于 0.3mm，否则錾刀无法走刀、线条糊死。",
+   "fix": "把线宽放宽到 0.3mm 以上",
+   "id": "J-ENG-02",
+   "name": "錾刻线宽下限",
+   "reason": "錾刻线宽 {actual}mm 小于下限 0.3mm，线条易糊死",
+   "severity": "soft",
+   "technique": "engraving",
+   "technique_name": "錾刻"
+  }
+ ],
+ "version": "1.0.0"
+}
